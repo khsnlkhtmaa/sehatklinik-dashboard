@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SehatKlinik - Dashboard Pasien</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SehatKlinik">
+      <span class="brand-mark">+</span>
+      <span>Sehat<span class="brand-accent">Klinik</span></span>
+    </a>
+    <div class="profile">
+      <span>Administrator</span>
+      <span class="avatar" aria-label="Administrator">A</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Data Pasien</h1>
+        <p class="welcome-text">Kelola informasi pasien klinik dengan mudah.</p>
+      </div>
+      <p class="today" id="todayDate"></p>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan data pasien">
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">👥</span>
+        <div>
+          <p class="stat-label">Total pasien</p>
+          <p class="stat-number" id="totalPatients">0</p>
+        </div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">👨</span>
+        <div>
+          <p class="stat-label">Pasien laki-laki</p>
+          <p class="stat-number" id="malePatients">0</p>
+        </div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">👩</span>
+        <div>
+          <p class="stat-label">Pasien perempuan</p>
+          <p class="stat-number" id="femalePatients">0</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Tambah Pasien Baru</h2>
+          <p class="panel-subtitle">Lengkapi formulir berikut untuk menyimpan data pasien.</p>
+        </div>
+      </div>
+
+      <form id="patientForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Nama lengkap <span class="required">*</span></label>
+            <input id="name" name="name" type="text" placeholder="Contoh: Siti Aminah" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="nik">NIK</label>
+            <input id="nik" name="nik" type="text" inputmode="numeric" placeholder="Nomor identitas pasien" maxlength="16">
+          </div>
+          <div class="field">
+            <label for="birthDate">Tanggal lahir <span class="required">*</span></label>
+            <input id="birthDate" name="birthDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="age">Umur</label>
+            <input id="age" name="age" type="text" placeholder="Umur dihitung otomatis" readonly>
+          </div>
+          <div class="field">
+            <label for="gender">Jenis kelamin <span class="required">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Pilih jenis kelamin</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">Nomor telepon</label>
+            <input id="phone" name="phone" type="tel" placeholder="Contoh: 081234567890" maxlength="20">
+          </div>
+          <div class="field full">
+            <label for="address">Alamat</label>
+            <textarea id="address" name="address" placeholder="Alamat lengkap pasien" maxlength="300"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-secondary" type="reset">Reset</button>
+          <button class="btn btn-primary" type="submit">+ Simpan Pasien</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Daftar Pasien</h2>
+          <p class="panel-subtitle">Data tersimpan di browser ini.</p>
+        </div>
+        <input id="searchInput" class="search" type="search" placeholder="Cari nama atau NIK..." aria-label="Cari pasien">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasien</th>
+              <th>Umur</th>
+              <th>Jenis kelamin</th>
+              <th>Telepon</th>
+              <th>Tanggal daftar</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="patientTable"></tbody>
+        </table>
+        <p id="emptyState" class="empty-state">Belum ada data pasien. Tambahkan pasien melalui formulir di atas.</p>
+      </div>
+    </section>
+
+    <footer>SehatKlinik · Sistem pencatatan pasien sederhana</footer>
+  </main>
+
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
